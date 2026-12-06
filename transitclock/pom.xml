@@ -16,10 +16,8 @@
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<javax.activation.version>1.2.0</javax.activation.version>
 		<jaxb.api.version>3.0.2</jaxb.api.version>
-		<lombok.version>1.18.24</lombok.version>
-		<hibernate.version>5.4..Final</hibernate.version>
-		<hibernate.validator.version>6.0.21.Final</hibernate.validator.version>
-		<hibernate.validator.version>6.0.21.Final</hibernate.validator.version>
+		<lombok.version>1.18.48</lombok.version>
+		<hibernate.version>5.6.15.Final</hibernate.version>
 
 	</properties>
 	<repositories>
@@ -99,14 +97,14 @@
 			trouble finding the c3p0 connection pooler for example if use old hibernate-core 
 			but new c3p0. -->
 		<dependency>
-			<groupId>mysql</groupId>
-			<artifactId>mysql-connector-java</artifactId>
-			<version>5.1.35</version>
+			<groupId>com.mysql</groupId>
+			<artifactId>mysql-connector-j</artifactId>
+			<version>${mysql.version}</version>
 		</dependency>
 		<dependency>
                 <groupId>org.postgresql</groupId>
                 <artifactId>postgresql</artifactId>
-                <version>42.6.0</version>
+                <version>${postgresql.version}</version>
          </dependency>
 
 		<!-- hibernate -->
@@ -115,7 +113,7 @@
 		<dependency>
 		    <groupId>org.hibernate</groupId>
 		    <artifactId>hibernate-core</artifactId>
-		    <version>5.5.7.Final</version>
+		    <version>${hibernate.version}</version>
 		</dependency>
 
 
@@ -131,24 +129,24 @@
 		<dependency>
 			<groupId>ch.qos.logback</groupId>
 			<artifactId>logback-core</artifactId>
-			<version>1.1.2</version>
+			<version>${logback.version}</version>
 			<scope>compile</scope>
 		</dependency>
 		<dependency>
 			<groupId>ch.qos.logback</groupId>
 			<artifactId>logback-classic</artifactId>
-			<version>1.1.3</version>
+			<version>${logback.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.hsqldb</groupId>
 			<artifactId>hsqldb</artifactId>
-			<version>2.2.4</version>
+			<version>${hsqldb.version}</version>
 		</dependency>
 
 		<dependency>
 			<groupId>org.slf4j</groupId>
 			<artifactId>slf4j-api</artifactId>
-			<version>1.7.2</version>
+			<version>${slf4j.version}</version>
 			<scope>compile</scope>
 		</dependency>
 
@@ -156,13 +154,13 @@
 		<dependency>
 			<groupId>com.amazonaws</groupId>
 			<artifactId>aws-java-sdk</artifactId>
-			<version>1.10.16</version>
+			<version>${aws-java-sdk.version}</version>
 		</dependency>
 		<!-- For many java utilities, such as StringEscapeUtils -->
 		<dependency>
 			<groupId>org.apache.commons</groupId>
 			<artifactId>commons-lang3</artifactId>
-			<version>3.3.2</version>
+			<version>${commons-lang3.version}</version>
 		</dependency>
 
 		<!-- For processing XML files, such as for AVL feeds -->
@@ -172,7 +170,7 @@
 			<version>2.0.2</version>
 		</dependency>
 
-		<!-- For GTFS-realtime feed -->
+		<!-- Last published gtfs-realtime-bindings. It was generated for protobuf-java 2.6.1, so that protobuf line cannot move without regenerating the classes. -->
 		<dependency>
 			<groupId>com.google.transit</groupId>
 			<artifactId>gtfs-realtime-bindings</artifactId>
@@ -183,7 +181,7 @@
 		<dependency>
 			<groupId>commons-cli</groupId>
 			<artifactId>commons-cli</artifactId>
-			<version>1.2</version>
+			<version>${commons-cli.version}</version>
 		</dependency>
 
 		<!-- I believe not needed <dependency> <groupId>org.apache.lucene</groupId> 
@@ -205,7 +203,7 @@
 		<dependency>
 			<groupId>org.java-websocket</groupId>
 			<artifactId>Java-WebSocket</artifactId>
-			<version>1.3.0</version>
+			<version>${java-websocket.version}</version>
 		</dependency>
 
 		<!-- For processing JSON. Needed for Amigocloud and other JSON based AVL 
@@ -216,7 +214,7 @@
 		<dependency>
 			<groupId>org.json</groupId>
 			<artifactId>json</artifactId>
-			<version>20140107</version>
+			<version>${json.version}</version>
 		</dependency>
 
 		<!-- Scania rFMS 4.0 vehicle-position client used by ScaniaRfmsAVLModule -->
@@ -230,7 +228,7 @@
 		<dependency>
 			<groupId>org.apache.commons</groupId>
 			<artifactId>commons-csv</artifactId>
-			<version>1.1</version>
+			<version>${commons-csv.version}</version>
 		</dependency>
 
 		<!-- For concurrency annotations like @Immutable and @ThreadSave from the 
@@ -245,20 +243,20 @@
 		<dependency>
 			<groupId>org.jasypt</groupId>
 			<artifactId>jasypt</artifactId>
-			<version>1.9.2</version>
+			<version>1.9.3</version>
 		</dependency>
 
 		<!-- So can send out monitoring related e-mails -->
 		<dependency>
-			<groupId>javax.mail</groupId>
-			<artifactId>mail</artifactId>
-			<version>1.4.7</version>
+			<groupId>com.sun.mail</groupId>
+			<artifactId>javax.mail</artifactId>
+			<version>${javax.mail.version}</version>
 		</dependency>
 
 		<dependency>
 			<groupId>commons-beanutils</groupId>
 			<artifactId>commons-beanutils</artifactId>
-			<version>1.9.2</version>
+			<version>${commons-beanutils.version}</version>
 		</dependency>
 
 
@@ -266,7 +264,7 @@
 		<dependency>
 			<groupId>junit</groupId>
 			<artifactId>junit</artifactId>
-			<version>4.11</version>
+			<version>${junit.version}</version>
 			<scope>test</scope>
 		</dependency>
 		<!-- Used for reflection to find classes in package -->
@@ -275,13 +273,13 @@
 		<dependency>
 	    	<groupId>com.google.guava</groupId>
 	    	<artifactId>guava</artifactId>
-	    	<version>30.1.1-jre</version>
+	    	<version>${guava.version}</version>
 		</dependency>
 		
 		<dependency>
 			<groupId>org.ehcache</groupId>
 			<artifactId>ehcache</artifactId>
-			<version>3.4.0</version>
+			<version>${ehcache.version}</version>
 			<exclusions>
 				<exclusion>
 					<groupId>org.slf4j</groupId>
@@ -293,7 +291,7 @@
 		<dependency>
 			<groupId>com.esotericsoftware</groupId>
 			<artifactId>kryo</artifactId>
-			<version>4.0.0</version>
+			<version>${kryo.version}</version>
 		</dependency>
 
 		<!-- https://mvnrepository.com/artifact/org.apache.commons/commons-jcs-core -->
@@ -307,7 +305,7 @@
 		<dependency>
 			<groupId>javax.servlet</groupId>
 			<artifactId>javax.servlet-api</artifactId>
-			<version>3.0.1</version>
+			<version>${servlet-api.version}</version>
 			<scope>provided</scope>
 		</dependency>
 
@@ -322,7 +320,7 @@
 		<dependency>
 			<groupId>com.j256.cloudwatchlogbackappender</groupId>
 			<artifactId>cloudwatchlogbackappender</artifactId>
-			<version>1.11</version>
+			<version>2.1</version>
 		</dependency>
 
 		<!-- OLS regression algorithm -->
@@ -346,10 +344,10 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<version>3.8.1</version>				
+				<version>3.14.0</version>
 				<configuration>
-					<source>17</source>
-					<target>17</target>
+					<source>21</source>
+					<target>21</target>
 				</configuration>
 			</plugin>
 			<plugin>
