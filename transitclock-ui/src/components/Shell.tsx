@@ -4,6 +4,7 @@ import { NavLink } from "react-router-dom";
 const links = [
   { to: "/map", label: "Live map" },
   { to: "/status", label: "Status" },
+  { to: "/reports", label: "Reports" },
   { to: "/tokens", label: "API tokens" },
 ];
 
