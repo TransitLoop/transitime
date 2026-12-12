@@ -37,6 +37,6 @@ public class ApiApplication extends ResourceConfig {
 	public ApiApplication() {
 		// Register all root-resource classes in package that handle @Path
 		// requests
-		packages("org.transitclock.api.rootResources");
+		packages("org.transitclock.api.rootResources", "org.transitclock.api.admin");
 	}
 }

@@ -17,7 +17,9 @@
 
 package org.transitclock.db.webstructs;
 
+import java.security.SecureRandom;
 import java.util.HashMap;
+import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 
@@ -141,19 +143,15 @@ public class ApiKeyManager {
 		return ApiKey.getApiKeys(session);
 	}
 
-	private static final String KEY_SALT = "some salt";
+	private static final SecureRandom KEY_RANDOM = new SecureRandom();
 
 	/**
-	 * Generates the key based on the application name. This isn't intended to
-	 * be secure so simply use hashCode() to generate a key and use hex form of
-	 * it for consistency and compactness.
-	 * 
-	 * @param applicationName
-	 * @return
+	 * 32 random bytes, hex encoded. The value is shown once when the key is created.
 	 */
 	private String generateKey(String applicationName) {
-		String saltedApplicationName = applicationName + KEY_SALT;
-		return Integer.toHexString(saltedApplicationName.hashCode());
+		byte[] bytes = new byte[32];
+		KEY_RANDOM.nextBytes(bytes);
+		return HexFormat.of().formatHex(bytes);
 	}
 
 	/**

@@ -22,6 +22,14 @@
   </welcome-file-list>
   
   <filter>
+    <filter-name>WebAdminGateFilter</filter-name>
+    <filter-class>org.transitclock.web.WebAdminGateFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>WebAdminGateFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+  <filter>
     <filter-name>XSSFilter</filter-name>
     <filter-class>org.transitclock.xssfilter.XSSFilter</filter-class>
   </filter> 
