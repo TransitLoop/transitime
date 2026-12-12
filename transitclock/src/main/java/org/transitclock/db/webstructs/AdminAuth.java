@@ -50,22 +50,18 @@ public final class AdminAuth {
 					boolean previous = connection.getAutoCommit();
 					connection.setAutoCommit(true);
 					try (Statement statement = connection.createStatement()) {
-						statement.execute("CREATE TABLE IF NOT EXISTS \"WebUsers\" ("
+						statement.execute("CREATE TABLE IF NOT EXISTS WebUsers ("
 								+ "username varchar(80) primary key,"
 								+ "passwordHash varchar(120) not null,"
 								+ "totpSecretEncrypted varchar(255),"
 								+ "pendingTotpSecretEncrypted varchar(255),"
 								+ "totpEnabled boolean not null)");
-						statement.execute("CREATE TABLE IF NOT EXISTS \"WebUserRecoveryCodes\" ("
+						statement.execute("CREATE TABLE IF NOT EXISTS WebUserRecoveryCodes ("
 								+ "id bigint primary key,"
 								+ "username varchar(80) not null,"
 								+ "codeHash varchar(120) not null)");
-						try {
-							statement.execute(
-									"ALTER TABLE \"ApiKeys\" ALTER COLUMN \"applicationKey\" TYPE varchar(80)");
-						} catch (SQLException ignored) {
-							// The column is already wide enough, or this database quotes names differently.
-						}
+						statement.execute(
+								"ALTER TABLE ApiKeys ALTER COLUMN applicationKey TYPE varchar(80)");
 					} finally {
 						connection.setAutoCommit(previous);
 					}

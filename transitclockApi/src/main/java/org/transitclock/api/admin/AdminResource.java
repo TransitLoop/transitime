@@ -43,6 +43,7 @@ public class AdminResource {
 			return Response.status(Response.Status.UNAUTHORIZED).entity(error("Invalid username or password")).build();
 		}
 		clearFailures(username);
+		request.getSession(true);
 		request.changeSessionId();
 		HttpSession session = request.getSession(true);
 		JSONObject result = new JSONObject();
