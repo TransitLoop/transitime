@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { api, TokenRow } from "../api";
 import Shell from "../components/Shell";
+import { useAgencies } from "../agencies";
 
 export default function TokensPage() {
   const [rows, setRows] = useState<TokenRow[]>([]);
@@ -42,12 +43,13 @@ export default function TokensPage() {
   return (
     <Shell title="API tokens">
       <div className="max-w-4xl space-y-6">
-        <form onSubmit={onCreate} className="grid gap-3 rounded-xl border border-[var(--border)] bg-white p-5 sm:grid-cols-[1fr_1fr_auto]">
-          <input className="rounded-md border border-[var(--border)] px-3 py-2" placeholder="Consumer name" value={name} onChange={(event) => setName(event.target.value)} />
-          <input className="rounded-md border border-[var(--border)] px-3 py-2" placeholder="Description" value={description} onChange={(event) => setDescription(event.target.value)} />
-          <button className="rounded-md bg-neutral-900 px-3 py-2 text-sm text-white" type="submit">Create</button>
+        <form onSubmit={onCreate} className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-white p-5">
+          <input className="flex-1 rounded-md border border-[var(--border)]" placeholder="Consumer name" value={name} onChange={(event) => setName(event.target.value)} />
+          <input className="flex-1 rounded-md border border-[var(--border)]" placeholder="Description" value={description} onChange={(event) => setDescription(event.target.value)} />
+          <button className="rounded-md bg-neutral-900 text-white" type="submit">Create</button>
         </form>
         {created && <p className="rounded-md bg-amber-50 p-3 text-sm">Copy this token now. It will not be shown again. <span className="font-mono">{created}</span></p>}
+        <TokenHelp token={created} />
         {error && <p className="text-sm text-red-600">{error}</p>}
         <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-white">
           <table className="w-full text-left text-sm">
@@ -64,7 +66,7 @@ export default function TokensPage() {
                   <td className="px-4 py-3">{row.applicationName}</td>
                   <td className="px-4 py-3 font-mono">{row.keyPrefix}</td>
                   <td className="px-4 py-3 text-right">
-                    <button className="text-red-600" type="button" onClick={() => revoke(row.applicationName)}>Revoke</button>
+                    <button className="rounded-md border border-red-200 text-red-600" type="button" onClick={() => revoke(row.applicationName)}>Revoke</button>
                   </td>
                 </tr>
               ))}
@@ -73,5 +75,36 @@ export default function TokensPage() {
         </div>
       </div>
     </Shell>
+  );
+}
+
+function TokenHelp({ token }: { token: string }) {
+  const { agencyId } = useAgencies();
+  const key = token || "{token}";
+  const agency = agencyId || "{agency}";
+  const base = `http://127.0.0.1:8080/api/v1/key/${key}/agency/${agency}/command`;
+  const examples = [
+    ["GTFS-realtime vehicle positions", `${base}/gtfs-rt/vehiclePositions`],
+    ["GTFS-realtime vehicle positions, readable", `${base}/gtfs-rt/vehiclePositions?format=human`],
+    ["GTFS-realtime trip updates", `${base}/gtfs-rt/tripUpdates`],
+    ["SIRI vehicle monitoring", `${base}/siri/vehicleMonitoring?format=json`],
+    ["SIRI stop monitoring", `${base}/siri/stopMonitoring?r={route}&s={stop}&format=json`],
+  ];
+
+  return (
+    <section className="space-y-3 rounded-xl border border-[var(--border)] bg-white p-5">
+      <h2 className="text-lg font-semibold">How to use a token</h2>
+      <p className="text-sm text-[var(--muted-foreground)]">
+        Put the token in the URL. It is not an Authorization header. A token can call only the GTFS-realtime and SIRI feeds. The live map, reports, and every other API command use your admin session instead.
+      </p>
+      <ul className="space-y-3">
+        {examples.map(([label, url]) => (
+          <li key={label}>
+            <p className="text-sm font-medium">{label}</p>
+            <p className="mt-1 break-all rounded-md bg-[var(--muted)] p-3 font-mono text-sm">{url}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

@@ -18,6 +18,7 @@
 package org.transitclock.api.utils;
 
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpSession;
 import javax.ws.rs.DefaultValue;
 import javax.ws.rs.HeaderParam;
 import javax.ws.rs.PathParam;
@@ -29,6 +30,7 @@ import javax.ws.rs.core.Response;
 import javax.ws.rs.core.Response.ResponseBuilder;
 import javax.ws.rs.core.Response.Status;
 
+import org.transitclock.api.admin.AdminSessionFilter;
 import org.transitclock.db.webstructs.ApiKeyManager;
 import org.transitclock.ipc.clients.CacheQueryInterfaceFactory;
 import org.transitclock.ipc.clients.CommandsInterfaceFactory;
@@ -59,7 +61,7 @@ import io.swagger.v3.oas.annotations.Parameter;
  */
 public class StandardParameters {
 	@PathParam("key")
-	@Parameter(description="Application key to access this api.")
+	@Parameter(description="API token. A token authorizes only the GTFS-realtime and SIRI commands. Every other command requires an admin session.")
 	private String key;
 
 	@PathParam("agency")
@@ -150,15 +152,34 @@ public class StandardParameters {
 		// bad requests before too much effort is expended. Throw exception
 		// if usage limits exceeded.
 		UsageValidator.getInstance().validateUsage(this);
-		
-		
-		// Make sure the application key is valid
+
+		String uri = request == null ? "" : request.getRequestURI();
+		boolean publicFeed = uri.contains("/command/gtfs-rt/") || uri.contains("/command/siri/");
+		if (publicFeed) {
+			requireApiToken();
+			return;
+		}
+		if (isAdminSession()) {
+			return;
+		}
+		throw WebUtils.badRequestException(
+				Status.UNAUTHORIZED.getStatusCode(),
+				"An admin session is required for this endpoint.");
+	}
+
+	private boolean isAdminSession() {
+		if (request == null) {
+			return false;
+		}
+		HttpSession session = request.getSession(false);
+		return session != null && session.getAttribute(AdminSessionFilter.ADMIN_USER) != null;
+	}
+
+	private void requireApiToken() {
 		if (!ApiKeyManager.getInstance().isKeyValid(getKey())) {
-			ApiKeyManager manager = ApiKeyManager.getInstance();
-			boolean test=manager.isKeyValid(getKey());
 			throw WebUtils.badRequestException(
-					Status.UNAUTHORIZED.getStatusCode(), "Application key \""
-							+ getKey() + "\" is not valid.");			
+					Status.UNAUTHORIZED.getStatusCode(), "API token \""
+							+ getKey() + "\" is not valid.");
 		}
 	}
 

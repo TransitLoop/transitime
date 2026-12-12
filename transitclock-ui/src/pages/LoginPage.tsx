@@ -46,22 +46,22 @@ export default function LoginPage() {
         {mfa ? (
           <label className="block text-sm">
             Authenticator code
-            <input className="mt-1 w-full rounded-md border border-[var(--border)] px-3 py-2" value={code} onChange={(event) => setCode(event.target.value)} inputMode="numeric" autoFocus />
+            <input className="mt-1 w-full rounded-md border border-[var(--border)]" value={code} onChange={(event) => setCode(event.target.value)} inputMode="numeric" autoFocus />
           </label>
         ) : (
           <>
             <label className="block text-sm">
               Username
-              <input className="mt-1 w-full rounded-md border border-[var(--border)] px-3 py-2" value={username} onChange={(event) => setUsername(event.target.value)} />
+              <input className="mt-1 w-full rounded-md border border-[var(--border)]" value={username} onChange={(event) => setUsername(event.target.value)} />
             </label>
             <label className="block text-sm">
               Password
-              <input className="mt-1 w-full rounded-md border border-[var(--border)] px-3 py-2" type="password" value={password} onChange={(event) => setPassword(event.target.value)} />
+              <input className="mt-1 w-full rounded-md border border-[var(--border)]" type="password" value={password} onChange={(event) => setPassword(event.target.value)} />
             </label>
           </>
         )}
         {error && <p className="text-sm text-red-600">{error}</p>}
-        <button className="w-full rounded-md bg-neutral-900 px-3 py-2 text-sm font-medium text-white" type="submit">
+        <button className="full rounded-md bg-neutral-900 font-medium text-white" type="submit">
           {mfa ? "Verify" : "Continue"}
         </button>
       </form>

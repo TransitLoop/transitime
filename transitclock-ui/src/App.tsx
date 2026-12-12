@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Outlet, Route, Routes } from "react-router-dom";
+import { AgencyProvider } from "./agencies";
 import { api, SessionResult } from "./api";
 import EnrollPage from "./pages/EnrollPage";
 import LoginPage from "./pages/LoginPage";
@@ -22,15 +23,27 @@ function RequireSession({ children }: { children: ReactNode }) {
   return children;
 }
 
+function Admin() {
+  return (
+    <RequireSession>
+      <AgencyProvider>
+        <Outlet />
+      </AgencyProvider>
+    </RequireSession>
+  );
+}
+
 export default function App() {
   return (
     <Routes>
       <Route path="/" element={<LoginPage />} />
-      <Route path="/enroll" element={<RequireSession><EnrollPage /></RequireSession>} />
-      <Route path="/tokens" element={<RequireSession><TokensPage /></RequireSession>} />
-      <Route path="/map" element={<RequireSession><MapPage /></RequireSession>} />
-      <Route path="/status" element={<RequireSession><StatusPage /></RequireSession>} />
-      <Route path="/reports" element={<RequireSession><ReportsPage /></RequireSession>} />
+      <Route element={<Admin />}>
+        <Route path="/enroll" element={<EnrollPage />} />
+        <Route path="/tokens" element={<TokensPage />} />
+        <Route path="/map" element={<MapPage />} />
+        <Route path="/status" element={<StatusPage />} />
+        <Route path="/reports" element={<ReportsPage />} />
+      </Route>
     </Routes>
   );
 }

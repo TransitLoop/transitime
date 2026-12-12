@@ -24,7 +24,11 @@ public class AdminSessionFilter implements Filter {
 			throws IOException, ServletException {
 		HttpServletRequest http = (HttpServletRequest) request;
 		String path = http.getRequestURI();
-		if (path.endsWith("/admin/login") || path.endsWith("/admin/login/totp")) {
+		if ("OPTIONS".equalsIgnoreCase(http.getMethod())
+				|| path.endsWith("/admin/login")
+				|| path.endsWith("/admin/login/totp")
+				|| path.contains("/command/gtfs-rt/")
+				|| path.contains("/command/siri/")) {
 			chain.doFilter(request, response);
 			return;
 		}

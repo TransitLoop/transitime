@@ -15,6 +15,7 @@ import java.util.List;
 import javax.crypto.Cipher;
 import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
+import org.hibernate.LockMode;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.slf4j.Logger;
@@ -50,22 +51,18 @@ public final class AdminAuth {
 					boolean previous = connection.getAutoCommit();
 					connection.setAutoCommit(true);
 					try (Statement statement = connection.createStatement()) {
-						statement.execute("CREATE TABLE IF NOT EXISTS \"WebUsers\" ("
+						statement.execute("CREATE TABLE IF NOT EXISTS WebUsers ("
 								+ "username varchar(80) primary key,"
 								+ "passwordHash varchar(120) not null,"
 								+ "totpSecretEncrypted varchar(255),"
 								+ "pendingTotpSecretEncrypted varchar(255),"
 								+ "totpEnabled boolean not null)");
-						statement.execute("CREATE TABLE IF NOT EXISTS \"WebUserRecoveryCodes\" ("
+						statement.execute("CREATE TABLE IF NOT EXISTS WebUserRecoveryCodes ("
 								+ "id bigint primary key,"
 								+ "username varchar(80) not null,"
 								+ "codeHash varchar(120) not null)");
-						try {
-							statement.execute(
-									"ALTER TABLE \"ApiKeys\" ALTER COLUMN \"applicationKey\" TYPE varchar(80)");
-						} catch (SQLException ignored) {
-							// The column is already wide enough, or this database quotes names differently.
-						}
+						statement.execute(
+								"ALTER TABLE ApiKeys ALTER COLUMN applicationKey TYPE varchar(80)");
 					} finally {
 						connection.setAutoCommit(previous);
 					}
@@ -98,18 +95,23 @@ public final class AdminAuth {
 	}
 
 	public static String beginEnrollment(String username) {
-		String secret = TOTP.createCredentials().getKey();
 		Session session = open();
 		try {
 			Transaction transaction = session.beginTransaction();
-			WebUser user = (WebUser) session.get(WebUser.class, username);
+			WebUser user = (WebUser) session.get(WebUser.class, username, LockMode.PESSIMISTIC_WRITE);
+			String existing = decrypt(user.getPendingTotpSecretEncrypted());
+			if (existing != null && !existing.isEmpty()) {
+				transaction.commit();
+				return existing;
+			}
+			String secret = TOTP.createCredentials().getKey();
 			user.setPendingTotpSecretEncrypted(encrypt(secret));
 			session.update(user);
 			transaction.commit();
+			return secret;
 		} finally {
 			session.close();
 		}
-		return secret;
 	}
 
 	public static List<String> confirmEnrollment(String username, String code) {
@@ -183,11 +185,15 @@ public final class AdminAuth {
 	}
 
 	private static boolean totpMatches(String secret, String code) {
-		if (secret == null || code == null || !code.matches("\\d{6}")) {
+		if (secret == null || code == null) {
+			return false;
+		}
+		String trimmed = code.trim();
+		if (!trimmed.matches("\\d{6}")) {
 			return false;
 		}
 		try {
-			return TOTP.authorize(secret, Integer.parseInt(code));
+			return TOTP.authorize(secret, Integer.parseInt(trimmed));
 		} catch (RuntimeException e) {
 			return false;
 		}

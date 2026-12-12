@@ -18,5 +18,54 @@ body {
 }
 
 button, input {
+  box-sizing: border-box;
+  height: 2.25rem;
+  margin: 0;
+  padding: 0 0.75rem;
   font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  margin: 0;
+}
+
+input.flex-1 {
+  width: auto;
+  flex: 1 1 0%;
+}
+
+button {
+  display: inline-flex;
+  width: auto;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+button.full {
+  width: 100%;
+}
+
+button.agency {
+  width: 100%;
+  height: auto;
+  min-height: 2.25rem;
+  justify-content: flex-start;
+  background: transparent;
+  color: var(--muted-foreground);
+  text-align: left;
+}
+
+button.agency[aria-pressed="true"] {
+  background: var(--muted);
+  color: var(--foreground);
+  font-weight: 600;
 }
