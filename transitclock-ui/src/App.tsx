@@ -4,6 +4,7 @@ import { api, SessionResult } from "./api";
 import EnrollPage from "./pages/EnrollPage";
 import LoginPage from "./pages/LoginPage";
 import MapPage from "./pages/MapPage";
+import ReportsPage from "./pages/ReportsPage";
 import StatusPage from "./pages/StatusPage";
 import TokensPage from "./pages/TokensPage";
 
@@ -29,6 +30,7 @@ export default function App() {
       <Route path="/tokens" element={<RequireSession><TokensPage /></RequireSession>} />
       <Route path="/map" element={<RequireSession><MapPage /></RequireSession>} />
       <Route path="/status" element={<RequireSession><StatusPage /></RequireSession>} />
+      <Route path="/reports" element={<RequireSession><ReportsPage /></RequireSession>} />
     </Routes>
   );
 }
