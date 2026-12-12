@@ -17,7 +17,7 @@
 package org.transitclock.avl.amigocloud;
 
 import org.java_websocket.client.WebSocketClient;
-import org.java_websocket.drafts.Draft_10;
+import org.java_websocket.drafts.Draft_6455;
 import org.java_websocket.handshake.ServerHandshake;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -150,7 +150,7 @@ public class AmigoWebsockets {
 			Random rand = new Random();
 			uri += Long.toString(rand.nextLong());
 			logger.info("Connecting to amigocloud feed using uri {}", uri);
-			mWs = new WebSocketClient(new URI(uri), new Draft_10()) {
+			mWs = new WebSocketClient(new URI(uri), new Draft_6455()) {
 				@Override
 				public void onMessage(String message) {
 					parseMessage(message);
