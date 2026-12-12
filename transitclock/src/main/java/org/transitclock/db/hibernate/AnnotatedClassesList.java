@@ -52,6 +52,8 @@ import org.transitclock.db.structs.VehicleEvent;
 import org.transitclock.db.structs.VehicleState;
 import org.transitclock.db.webstructs.ApiKey;
 import org.transitclock.db.webstructs.WebAgency;
+import org.transitclock.db.webstructs.WebUser;
+import org.transitclock.db.webstructs.WebUserRecoveryCode;
 
 /**
  * 
@@ -110,6 +112,8 @@ public class AnnotatedClassesList {
 		// For website
 		ApiKey.class,
 		WebAgency.class,
+		WebUser.class,
+		WebUserRecoveryCode.class,
 	};
 	
 	/********************** Member Functions **************************/

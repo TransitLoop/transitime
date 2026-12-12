@@ -49,7 +49,7 @@ public class ApiKey implements Serializable {
 	@Id
 	private final String applicationName;
 
-	@Column(length=20)
+	@Column(length=80)
 	private final String applicationKey;
 
 	@Column(length=80)
