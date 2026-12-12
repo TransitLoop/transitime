@@ -3,6 +3,9 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { api, SessionResult } from "./api";
 import EnrollPage from "./pages/EnrollPage";
 import LoginPage from "./pages/LoginPage";
+import MapPage from "./pages/MapPage";
+import ReportsPage from "./pages/ReportsPage";
+import StatusPage from "./pages/StatusPage";
 import TokensPage from "./pages/TokensPage";
 
 function RequireSession({ children }: { children: ReactNode }) {
@@ -25,6 +28,9 @@ export default function App() {
       <Route path="/" element={<LoginPage />} />
       <Route path="/enroll" element={<RequireSession><EnrollPage /></RequireSession>} />
       <Route path="/tokens" element={<RequireSession><TokensPage /></RequireSession>} />
+      <Route path="/map" element={<RequireSession><MapPage /></RequireSession>} />
+      <Route path="/status" element={<RequireSession><StatusPage /></RequireSession>} />
+      <Route path="/reports" element={<RequireSession><ReportsPage /></RequireSession>} />
     </Routes>
   );
 }
