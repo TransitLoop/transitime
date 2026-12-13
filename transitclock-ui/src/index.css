@@ -82,37 +82,17 @@ button.agency[aria-pressed="true"] {
 
 .vehicle-pin {
   position: relative;
-  width: 30px;
-  height: 30px;
-}
-
-.vehicle-pin::before {
-  content: "";
-  position: absolute;
-  left: 3px;
-  top: 3px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #fff;
-}
-
-.vehicle-arrow-img {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  width: 30px;
-  height: 30px;
-  transform-origin: center center;
+  width: 48px;
+  height: 48px;
 }
 
 .vehicle-bus-img {
   position: absolute;
-  left: 3px;
-  top: 3px;
-  z-index: 2;
-  width: 24px;
-  height: 24px;
+  inset: 0;
+  width: 48px;
+  height: 48px;
+  transform-origin: center center;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
 }
 
 .stop-arrival {

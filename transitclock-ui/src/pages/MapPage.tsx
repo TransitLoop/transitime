@@ -22,13 +22,14 @@ function headingOf(vehicle: Vehicle) {
 }
 
 function vehicleIcon(heading: number | null) {
-  const arrow = heading == null ? "visibility:hidden" : `transform:rotate(${heading}deg)`;
+  // The artwork faces east. Heading 0 is north, and CSS rotation is clockwise.
+  const turn = heading == null ? 0 : heading - 90;
   return divIcon({
     className: "vehicle-marker",
-    iconSize: [30, 30],
-    iconAnchor: [15, 15],
-    popupAnchor: [0, -12],
-    html: `<div class="vehicle-pin"><img class="vehicle-arrow-img" alt="" src="/map/arrow.png" style="${arrow}"><img class="vehicle-bus-img" alt="" src="/map/bus-24.png" srcset="/map/bus-24@2x.png 2x"></div>`,
+    iconSize: [48, 48],
+    iconAnchor: [24, 24],
+    popupAnchor: [0, -20],
+    html: `<div class="vehicle-pin"><img class="vehicle-bus-img" alt="" src="/map/bus.png" style="transform:rotate(${turn}deg)"></div>`,
   });
 }
 
