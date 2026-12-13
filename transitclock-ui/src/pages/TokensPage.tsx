@@ -79,10 +79,11 @@ export default function TokensPage() {
 }
 
 function TokenHelp({ token }: { token: string }) {
-  const { agencyId } = useAgencies();
+  const { agencyId, agencies } = useAgencies();
+  const selected = agencies.find((item) => item.agencyId === agencyId);
   const key = token || "{token}";
   const agency = agencyId || "{agency}";
-  const base = `http://127.0.0.1:8080/api/v1/key/${key}/agency/${agency}/command`;
+  const base = `${window.location.origin}/api/v1/key/${key}/agency/${agency}/command`;
   const examples = [
     ["GTFS-realtime vehicle positions", `${base}/gtfs-rt/vehiclePositions`],
     ["GTFS-realtime vehicle positions, readable", `${base}/gtfs-rt/vehiclePositions?format=human`],
@@ -96,6 +97,7 @@ function TokenHelp({ token }: { token: string }) {
       <h2 className="text-lg font-semibold">How to use a token</h2>
       <p className="text-sm text-[var(--muted-foreground)]">
         Put the token in the URL. It is not an Authorization header. A token can call only the GTFS-realtime and SIRI feeds. The live map, reports, and every other API command use your admin session instead.
+        {selected ? ` These examples are for ${selected.name} on this site.` : ""}
       </p>
       <ul className="space-y-3">
         {examples.map(([label, url]) => (

@@ -69,3 +69,80 @@ button.agency[aria-pressed="true"] {
   color: var(--foreground);
   font-weight: 600;
 }
+
+.vehicle-marker {
+  background: none;
+  border: none;
+}
+
+.leaflet-div-icon.vehicle-marker {
+  background: transparent;
+  border: none;
+}
+
+.vehicle-pin {
+  position: relative;
+  width: 36px;
+  height: 36px;
+}
+
+.vehicle-pin::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #171717;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
+}
+
+.vehicle-arrow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform-origin: center center;
+}
+
+.vehicle-arrow::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 10px solid #171717;
+}
+
+.vehicle-bus {
+  position: absolute;
+  left: 7px;
+  top: 14px;
+  z-index: 1;
+  width: 22px;
+  height: 16px;
+  border: 2px solid #171717;
+  border-radius: 4px 4px 3px 3px;
+  background: #fff;
+}
+
+.vehicle-bus::before,
+.vehicle-bus::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #171717;
+}
+
+.vehicle-bus::before {
+  left: 2px;
+}
+
+.vehicle-bus::after {
+  right: 2px;
+}
