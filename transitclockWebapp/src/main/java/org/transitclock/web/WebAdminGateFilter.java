@@ -41,7 +41,9 @@ public class WebAdminGateFilter implements Filter {
 	private boolean sessionIsValid(HttpServletRequest http, String cookie) {
 		HttpURLConnection connection = null;
 		try {
-			URL url = new URL(http.getScheme(), http.getServerName(), http.getServerPort(), "/api/v1/admin/session");
+			// Ask this Tomcat, not the public host. Behind a proxy the request host
+			// and port are the external site, which this process cannot call.
+			URL url = new URL("http", "127.0.0.1", http.getLocalPort(), "/api/v1/admin/session");
 			connection = (HttpURLConnection) url.openConnection();
 			connection.setRequestMethod("GET");
 			connection.setRequestProperty("Cookie", cookie);

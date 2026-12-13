@@ -48,7 +48,7 @@ export default function Shell({ title, children }: { title: string; children: Re
             </NavLink>
           ))}
           <a
-            href="http://127.0.0.1:8080/web/"
+            href="/web/"
             className="block rounded-md px-3 py-3 text-base text-[var(--muted-foreground)]"
           >
             Web interface
