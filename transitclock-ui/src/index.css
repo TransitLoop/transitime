@@ -82,67 +82,48 @@ button.agency[aria-pressed="true"] {
 
 .vehicle-pin {
   position: relative;
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
 }
 
 .vehicle-pin::before {
   content: "";
   position: absolute;
-  left: 4px;
-  top: 8px;
-  width: 28px;
-  height: 28px;
-  border: 2px solid #171717;
+  left: 3px;
+  top: 3px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
 }
 
-.vehicle-arrow {
+.vehicle-arrow-img {
   position: absolute;
   inset: 0;
   z-index: 1;
+  width: 30px;
+  height: 30px;
   transform-origin: center center;
 }
 
-.vehicle-arrow::before {
-  content: "";
+.vehicle-bus-img {
   position: absolute;
-  left: 13px;
-  top: 0;
-  border-left: 5px solid transparent;
-  border-right: 5px solid transparent;
-  border-bottom: 10px solid #171717;
+  left: 3px;
+  top: 3px;
+  z-index: 2;
+  width: 24px;
+  height: 24px;
 }
 
-.vehicle-bus {
-  position: absolute;
-  left: 7px;
-  top: 14px;
-  z-index: 1;
-  width: 22px;
-  height: 16px;
-  border: 2px solid #171717;
-  border-radius: 4px 4px 3px 3px;
-  background: #fff;
+.stop-arrival {
+  min-width: 220px;
+  color: #222;
+  font-size: 14px;
+  line-height: 1.35;
 }
 
-.vehicle-bus::before,
-.vehicle-bus::after {
-  content: "";
-  position: absolute;
-  bottom: -5px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #171717;
-}
-
-.vehicle-bus::before {
-  left: 2px;
-}
-
-.vehicle-bus::after {
-  right: 2px;
+.stop-arrival-next {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #ddd;
 }

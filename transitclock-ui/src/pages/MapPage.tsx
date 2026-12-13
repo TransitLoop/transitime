@@ -9,6 +9,7 @@ import {
   loadRouteMap,
   loadVehicles,
   type Arrival,
+  type ArrivalGroup,
   type MapShape,
   type MapStop,
   type Vehicle,
@@ -24,10 +25,10 @@ function vehicleIcon(heading: number | null) {
   const arrow = heading == null ? "visibility:hidden" : `transform:rotate(${heading}deg)`;
   return divIcon({
     className: "vehicle-marker",
-    iconSize: [36, 36],
-    iconAnchor: [18, 22],
-    popupAnchor: [0, -18],
-    html: `<div class="vehicle-pin"><div class="vehicle-arrow" style="${arrow}"></div><div class="vehicle-bus"></div></div>`,
+    iconSize: [30, 30],
+    iconAnchor: [15, 15],
+    popupAnchor: [0, -12],
+    html: `<div class="vehicle-pin"><img class="vehicle-arrow-img" alt="" src="/map/arrow.png" style="${arrow}"><img class="vehicle-bus-img" alt="" src="/map/bus-24.png" srcset="/map/bus-24@2x.png 2x"></div>`,
   });
 }
 
@@ -47,25 +48,32 @@ function VehicleMarker({ vehicle }: { vehicle: Vehicle }) {
   );
 }
 
+function stopLabel(name: string, code?: number) {
+  if (code == null || name.includes(`(${code})`)) return name;
+  return `${name} (${code})`;
+}
+
 function ArrivalTimes({ times }: { times: Arrival[] }) {
-  if (times.length === 0) return <p>No predictions</p>;
+  if (times.length === 0) return <div>No predictions</div>;
   return (
-    <p>
+    <div>
       {times.map((time, index) => (
-        <span key={`${time.minutes}-${time.note ?? ""}-${index}`}>
-          {index > 0 ? " & " : ""}
-          {time.minutes}
+        <span key={`${time.minutes}-${time.vehicle ?? ""}-${index}`}>
+          {index === 1 ? ", " : index > 1 ? " & " : ""}
+          <b>{time.minutes}</b>
           {time.note && <sup>{time.note}</sup>}
+          {time.vehicle ? ` (Vehicle ${time.vehicle})` : ""}
         </span>
       ))}
-      {" mins"}
-    </p>
+      {" "}
+      <b>minutes</b>
+    </div>
   );
 }
 
 function StopArrivals({ agencyId, stop }: { agencyId: string; stop: MapStop }) {
   const [stopName, setStopName] = useState(stop.name);
-  const [groups, setGroups] = useState<{ routeShortName?: string; headsign?: string; times: Arrival[] }[] | null>(null);
+  const [groups, setGroups] = useState<ArrivalGroup[] | null>(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -91,16 +99,28 @@ function StopArrivals({ agencyId, stop }: { agencyId: string; stop: MapStop }) {
   }, [agencyId, stop]);
 
   return (
-    <div className="min-w-40 text-sm">
-      <p className="font-medium">{stopName}</p>
-      {error && <p>{error}</p>}
-      {groups == null && !error && <p>Loading arrivals…</p>}
-      {groups?.length === 0 && <p>No predictions</p>}
+    <div className="stop-arrival">
+      {error && <div>{error}</div>}
+      {groups == null && !error && <div>Loading arrivals…</div>}
+      {groups?.length === 0 && (
+        <>
+          <div><b>Stop:</b> {stopName}</div>
+          <div><b>Stop Id:</b> {stop.id}</div>
+          <div>No predictions</div>
+        </>
+      )}
       {groups?.map((group, index) => (
-        <div key={`${group.routeShortName ?? ""}-${group.headsign ?? index}`} className={index > 0 ? "mt-2 border-t border-neutral-200 pt-2" : "mt-1"}>
-          {group.routeShortName && <p>{group.routeShortName}</p>}
-          {group.headsign && <p>To {group.headsign}</p>}
-          <ArrivalTimes times={group.times} />
+        <div key={`${group.stopId ?? stop.id}-${group.routeName ?? index}`} className={index > 0 ? "stop-arrival-next" : undefined}>
+          <div><b>Route:</b> {group.routeName}</div>
+          <div><b>Stop:</b> {stopLabel(group.stopName || stopName, group.stopCode)}</div>
+          <div><b>Stop Id:</b> {group.stopId || stop.id}</div>
+          {group.destinations.map((destination, destinationIndex) => (
+            <div key={`${destination.headsign ?? "next"}-${destinationIndex}`}>
+              {destination.headsign && <div><b>Destination:</b> {destination.headsign}</div>}
+              <ArrivalTimes times={destination.times} />
+            </div>
+          ))}
+          {group.destinations.length === 0 && <div>No predictions</div>}
         </div>
       ))}
     </div>

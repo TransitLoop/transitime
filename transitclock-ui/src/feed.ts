@@ -143,17 +143,26 @@ export async function loadRouteMap(agencyId: string): Promise<{ stops: MapStop[]
 
 export type Arrival = {
   minutes: number;
-  note?: "sched" | "waiting" | "delay";
+  vehicle?: string;
+  note?: "sched" | "not yet left" | "delayed";
 };
 
-export type ArrivalGroup = {
-  routeShortName?: string;
+export type ArrivalDestination = {
   headsign?: string;
   times: Arrival[];
 };
 
+export type ArrivalGroup = {
+  routeName?: string;
+  stopName?: string;
+  stopId?: string;
+  stopCode?: number;
+  destinations: ArrivalDestination[];
+};
+
 type RawPrediction = {
   min?: number;
+  vehicle?: string;
   scheduleBased?: boolean;
   notYetDeparted?: boolean;
   delayed?: boolean;
@@ -161,8 +170,8 @@ type RawPrediction = {
 
 function arrivalNote(item: RawPrediction): Arrival["note"] {
   if (item.scheduleBased) return "sched";
-  if (item.notYetDeparted) return "waiting";
-  if (item.delayed) return "delay";
+  if (item.notYetDeparted) return "not yet left";
+  if (item.delayed) return "delayed";
   return undefined;
 }
 
@@ -179,25 +188,32 @@ export async function loadArrivals(agencyId: string, stop: MapStop): Promise<{ s
   }
   const body = await response.json() as {
     predictions?: {
-      stopName?: string;
+      routeName?: string;
       routeShortName?: string;
+      stopName?: string;
+      stopId?: string;
+      stopCode?: number;
       dest?: { headsign?: string; pred?: RawPrediction | RawPrediction[] } | { headsign?: string; pred?: RawPrediction | RawPrediction[] }[];
     }[];
   };
   const groups: ArrivalGroup[] = [];
-  let stopName = stop.id;
+  let stopName = stop.name;
   for (const prediction of body.predictions ?? []) {
     if (prediction.stopName) stopName = prediction.stopName;
-    for (const destination of asList(prediction.dest)) {
-      groups.push({
-        routeShortName: prediction.routeShortName,
+    groups.push({
+      routeName: prediction.routeName || prediction.routeShortName,
+      stopName: prediction.stopName,
+      stopId: prediction.stopId || stop.id,
+      stopCode: prediction.stopCode,
+      destinations: asList(prediction.dest).map((destination) => ({
         headsign: destination.headsign,
         times: asList(destination.pred).map((item) => ({
           minutes: item.min ?? 0,
+          vehicle: item.vehicle,
           note: arrivalNote(item),
         })),
-      });
-    }
+      })),
+    });
   }
   return { stopName, groups };
 }
